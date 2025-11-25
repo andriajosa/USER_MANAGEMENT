@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>LIST-USERS</title>
+</head>
+<body>
+    <div class="table">
+    <table id="table-principale">
+        <tr>
+            <th>ID</th>
+            <th>NOM</th>
+            <th>AGE</th>
+            <th>TEL</th>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+    </div>
+    <div class="form">
+    <a href="pages/add.html"><input type="button" value="ADD" onclick="toggleForm()">
+    <div id="formulaire" class="form-container"></div> 
+    </a>
+    <a href="pages/edit.html"><input type="button" value="UPDATE" onclick="toggleForm()">
+    <div id="formulaire" class="form-container">
+    </div></a>
+    <a href="pages/suppr.html"><input type="button" value="DELETE" onclick="toggleForm()">
+    <div id="formulaire" class="form-container">
+    </div></a>
+</div>
+
+<script>
+window.onload = function() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const table = document.querySelector("#table-principale");
+
+    // supprimer anciennes lignes sauf l'entête
+    table.querySelectorAll("tr:not(:first-child)").forEach(tr => tr.remove());
+
+    users.forEach((u, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${i + 1}</td>
+            <td>${u.nom}</td>
+            <td>${u.age}</td>
+            <td>${u.tel}</td>
+        `;
+        table.appendChild(row);
+    });
+};
+</script>
+</body>
+</html>
